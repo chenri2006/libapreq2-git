@@ -63,16 +63,7 @@
 #include <stdlib.h>
 #include "test_apreq.h"
 
-#define dENV struct env_ctx *env = (struct env_ctx *)ctx
-
 /* rigged environent for unit tests */
-
-struct env_ctx {
-    apr_pool_t         *pool;
-    apreq_request_t    *req;
-    apreq_jar_t        *jar;
-    apr_bucket_brigade *bb;
-};
 
 static const char env_name[] = "CGI";
 #define CRLF "\015\012"
@@ -84,7 +75,7 @@ static apr_pool_t *env_pool(void *ctx)
 
 static const char *env_in(void *ctx, const char *name)
 {
-    return getenv(name);
+    return NULL;
 }
 
 static apr_status_t env_out(void *ctx, const char *name, char *value)
@@ -94,35 +85,21 @@ static apr_status_t env_out(void *ctx, const char *name, char *value)
 
 static const char *env_args(void *ctx)
 {
-    return getenv("QUERY_STRING");
+    return NULL;
 }
 
 static void *env_jar(void *ctx, void *jar)
 {
-    dENV;
-    if (jar != NULL) {
-        apreq_jar_t *old_jar = env->jar;
-        env->jar = jar;
-        return old_jar;
-    }
-
-    return env->jar;
+    return NULL;
 }
 
 static void *env_request(void *ctx, void *req)
 {
-    dENV;
-    if (req != NULL) {
-        apreq_request_t *old_req = env->req;
-        env->req = req;
-        return old_req;
-    }
-    return env->req;
+    return NULL;
 }
 
 static apreq_cfg_t *env_cfg(void *ctx)
 {
-    /* XXX: not implemented */
     return NULL;
 }
 
@@ -143,9 +120,8 @@ APREQ_LOG(env_log)
 
 static int dump_table(void *ctx, const char *key, const char *value)
 {
-    dENV;
     dAPREQ_LOG;
-    apreq_log(APREQ_DEBUG 0, env, "%s => %s", key, value);
+    apreq_log(APREQ_DEBUG 0, ctx, "%s => %s", key, value);
     return 1;
 }
 
