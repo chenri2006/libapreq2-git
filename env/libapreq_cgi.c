@@ -58,9 +58,6 @@
 #include "apreq_parsers.h"
 #include "apreq_cookie.h"
 
-#include "apr_lib.h"
-#include "apr_strings.h"
-
 #include <stdlib.h>
 #include <stdio.h>
 
